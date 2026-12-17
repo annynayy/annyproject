@@ -653,11 +653,16 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
       ? 'cursor-none'
       : 'cursor-crosshair';
 
+  const isMobileViewport = size.width < 768;
+  const editorWidth = Math.min(370, Math.max(240, size.width - (isMobileViewport ? 24 : 96)));
+  const minEditorLeft = isMobileViewport ? 12 : 68;
+  const maxEditorLeft = Math.max(minEditorLeft, size.width - editorWidth - 12);
   const editorLeft = pendingText
-    ? Math.max(68, Math.min(pendingText.screenPos.x, size.width - 390))
+    ? Math.max(minEditorLeft, Math.min(pendingText.screenPos.x, maxEditorLeft))
     : 0;
+  const maxEditorTop = Math.max(12, size.height - (isMobileViewport ? 230 : 190));
   const editorTop = pendingText
-    ? Math.max(16, Math.min(pendingText.screenPos.y, size.height - 170))
+    ? Math.max(12, Math.min(pendingText.screenPos.y, maxEditorTop))
     : 0;
 
   return (
@@ -676,21 +681,21 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
 
       {pendingText && (
         <div
-          style={{ left: editorLeft, top: editorTop }}
-          className="absolute z-20 w-[min(370px,calc(100vw-32px))] rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-blue-600 dark:border-sky-400 shadow-lg overflow-hidden"
+          style={{ left: editorLeft, top: editorTop, width: editorWidth }}
+          className="absolute z-30 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-blue-600 dark:border-sky-400 shadow-lg overflow-hidden"
         >
           {/* Floating TIU Math Symbol Bar */}
-          <div className="flex items-center justify-between gap-1 px-2 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-800/70 overflow-x-auto thin-scrollbar">
-            <div className="flex items-center gap-0.5 shrink-0">
+          <div className="px-2 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-800/70">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-0.5">
               {MATH_SYMBOLS.map((sym) => (
                 <button
                   key={sym}
                   type="button"
-                  onMouseDown={(e) => {
+                  onPointerDown={(e) => {
                     e.preventDefault();
                     insertSymbolAtCursor(sym);
                   }}
-                  className="w-6 h-6 rounded text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-100 hover:text-blue-800 dark:hover:bg-sky-900/60 dark:hover:text-sky-300 flex items-center justify-center shrink-0"
+                  className="w-7 h-7 sm:w-6 sm:h-6 rounded text-xs font-mono font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-100 hover:text-blue-800 dark:hover:bg-sky-900/60 dark:hover:text-sky-300 flex items-center justify-center shrink-0"
                 >
                   {sym}
                 </button>
@@ -729,14 +734,14 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
           />
 
           <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
-                onMouseDown={(e) => {
+                onPointerDown={(e) => {
                   e.preventDefault();
                   setPendingText({ ...pendingText, mono: !pendingText.mono });
                 }}
-                className={`px-2 py-0.5 rounded font-medium transition-colors whitespace-nowrap ${
+                className={`px-2 py-1 rounded font-medium transition-colors whitespace-nowrap shrink-0 ${
                   pendingText.mono
                     ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
                     : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
@@ -744,13 +749,13 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
               >
                 Angka Sejajar
               </button>
-              <span className="hidden sm:inline whitespace-nowrap">
+              <span className="hidden sm:inline whitespace-nowrap truncate">
                 Ketik -&gt; jadi → · ^2 jadi ²
               </span>
             </div>
             <button
               type="button"
-              onMouseDown={(e) => {
+              onPointerDown={(e) => {
                 e.preventDefault();
                 commitPendingText();
               }}
