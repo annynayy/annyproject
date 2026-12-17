@@ -1,0 +1,6 @@
+{
+  "name": "CoretTIU",
+  "description": "Kertas buram digital interaktif untuk coret-coret dan mengerjakan soal Tes Intelegensia Umum (TIU).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
