@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ClipboardPaste,
   Clock,
+  Download,
   FileText,
   GraduationCap,
   ImagePlus,
@@ -42,6 +43,7 @@ interface SidePanelProps {
   ) => void;
   onSelectPaperPattern: (pattern: PaperPattern) => void;
   onClearSheet: () => void;
+  onExportPng: () => void;
   onToggleTimer: () => void;
   onResetTimer: (mode: 'stopwatch' | 'countdown', presetSeconds?: number) => void;
 }
@@ -67,6 +69,7 @@ export const SidePanel: React.FC<SidePanelProps> = ({
   onInsertTemplate,
   onSelectPaperPattern,
   onClearSheet,
+  onExportPng,
   onToggleTimer,
   onResetTimer,
 }) => {
@@ -488,13 +491,23 @@ export const SidePanel: React.FC<SidePanelProps> = ({
                   ))}
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={onClearSheet}
-                className="w-full h-10 rounded-lg border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-50 dark:hover:bg-red-950/30"
-              >
-                Bersihkan Kanvas Lembar Ini
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onExportPng}
+                  className="flex-1 h-10 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Simpan PNG
+                </button>
+                <button
+                  type="button"
+                  onClick={onClearSheet}
+                  className="flex-1 h-10 rounded-lg border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-50 dark:hover:bg-red-950/30"
+                >
+                  Bersihkan Kanvas
+                </button>
+              </div>
             </div>
           </>
         )}

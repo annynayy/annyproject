@@ -510,18 +510,18 @@ export default function App() {
   const canRedo = activeSheet.redoStack.length > 0;
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#FAF9F6] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden">
+    <div className="h-dvh w-full flex flex-col bg-[#FAF9F6] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden">
       {/* Top Workspace Header */}
-      <header className="h-14 px-3 md:px-4 flex items-center justify-between gap-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0 z-30">
+      <header className="h-14 px-2.5 md:px-4 flex items-center justify-between gap-2 md:gap-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0 z-30">
         {/* Zone 1: Single-element Brand Wordmark */}
-        <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
+        <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0">
           CoretTIU
         </span>
 
         {/* Zone 2: Multi-sheet Question Tabs */}
         <nav
           aria-label="Lembar Soal"
-          className="flex items-center gap-1 overflow-x-auto thin-scrollbar py-1 max-w-full"
+          className="flex-1 min-w-0 flex items-center gap-1 overflow-x-auto thin-scrollbar py-1"
         >
           {sheets.map((s) => {
             const active = s.id === activeSheet.id;
@@ -604,15 +604,15 @@ export default function App() {
         </nav>
 
         {/* Zone 3: Primary Workspace Actions */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <div className="flex items-center gap-0.5 mr-1">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="flex items-center gap-0.5">
             <button
               type="button"
               onClick={handleUndo}
               disabled={!canUndo}
               title="Urungkan (Ctrl+Z)"
               aria-label="Urungkan"
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none"
             >
               <Undo2 className="w-4 h-4" />
             </button>
@@ -622,7 +622,7 @@ export default function App() {
               disabled={!canRedo}
               title="Ulangi (Ctrl+Y)"
               aria-label="Ulangi"
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none"
             >
               <Redo2 className="w-4 h-4" />
             </button>
@@ -658,7 +658,7 @@ export default function App() {
             }
             title="Simpan coretan sebagai gambar PNG"
             aria-label="Unduh PNG"
-            className="w-9 h-9 sm:w-auto sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+            className="hidden sm:flex w-9 h-9 sm:w-auto sm:px-3 rounded-lg border border-slate-200 dark:border-slate-700 items-center justify-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span className="hidden lg:inline">Unduh</span>
@@ -669,7 +669,7 @@ export default function App() {
             onClick={() => setIsDark((d) => !d)}
             title={isDark ? 'Ganti ke Kertas Terang' : 'Ganti ke Mode Gelap'}
             aria-label={isDark ? 'Ganti ke Kertas Terang' : 'Ganti ke Mode Gelap'}
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -678,13 +678,14 @@ export default function App() {
             type="button"
             onClick={() => setPanelOpen((o) => !o)}
             aria-expanded={panelOpen}
-            className={`h-9 px-3 rounded-lg flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`h-8 sm:h-9 px-2.5 sm:px-3 rounded-lg flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               panelOpen
                 ? 'bg-blue-700 text-white dark:bg-sky-500 dark:text-slate-950'
                 : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white'
             }`}
           >
             <PanelRight className="w-3.5 h-3.5" />
+            <span className="sm:hidden">Soal</span>
             <span className="hidden sm:inline">Soal & Rumus</span>
           </button>
         </div>
@@ -779,6 +780,15 @@ export default function App() {
             updateActiveSheet((s) => ({ ...s, paperPattern: pattern }))
           }
           onClearSheet={handleClearSheet}
+          onExportPng={() =>
+            exportSheetToPng(
+              activeSheet.elements,
+              activeSheet.paperPattern,
+              isDark,
+              `${activeSheet.title.toLowerCase().replace(/\s+/g, '-')}.png`,
+              imageCacheRef.current
+            )
+          }
           onToggleTimer={() => setTimerRunning((r) => !r)}
           onResetTimer={(mode, preset) => {
             setTimerRunning(false);
